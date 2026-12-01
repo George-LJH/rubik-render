@@ -42,7 +42,9 @@ func main() {
 	}
 
 	router := gin.Default()
-
+	router.GET("/health", func(c *gin.Context) {
+		c.String(http.StatusOK, "OK")
+	})
 	v1 := router.Group("/v1")
 	{
 		v1.GET("/cube/:view/:dimensions/:colors", CubeHandler)
